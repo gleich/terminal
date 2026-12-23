@@ -14,8 +14,6 @@ import (
 	"github.com/charmbracelet/wish"
 	"github.com/charmbracelet/wish/activeterm"
 	"github.com/joho/godotenv"
-	"go.mattglei.ch/lcp/pkg/lcp"
-	"go.mattglei.ch/terminal/internal/cmds"
 	"go.mattglei.ch/terminal/internal/output"
 	"go.mattglei.ch/timber"
 )
@@ -35,7 +33,7 @@ func main() {
 		timber.Fatal(err, "getting home directory failed")
 	}
 
-	client := lcp.Client{Token: os.Getenv("LCP_TOKEN")}
+	// client := lcp.Client{Token: os.Getenv("LCP_TOKEN")}
 
 	sshPort := "22"
 	srv, err := wish.NewServer(
@@ -51,7 +49,10 @@ func main() {
 				if os.Getenv("OUTPUT_WELCOME") == "true" {
 					output.Welcome(s, styles)
 				}
-				cmds.Terminal(s, styles, &client)
+				fmt.Fprintln(
+					s,
+					"terminal.mattglei.ch is currently undergoing a refresh at the moment",
+				)
 				timber.Done(
 					fmt.Sprintf("logout from user \"%s\"; spent %s", s.User(), time.Since(ct)),
 				)
