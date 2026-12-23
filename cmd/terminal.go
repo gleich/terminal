@@ -64,7 +64,7 @@ func main() {
 	}
 
 	go func() {
-		fs := http.FileServer(http.Dir("./website/build"))
+		fs := http.FileServer(http.Dir("./website"))
 		http.Handle("/", fs)
 
 		httpPort := ":8888"

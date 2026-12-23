@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>terminal</title>
+
+		<link rel="canonical" href="https://terminal.mattglei.ch/" />
+		<meta name="description" content="ssh terminal.mattglei.ch" />
+		<meta name="url" content="https://terminal.mattglei.ch/" />
+		<meta name="author" content="Matt Gleich" />
+		<meta
+			name="keywords"
+			content="matt gleich, matt, gleich, matthew gleich, matthew, gleich, photography, coding, cycling, rit, stainless, bottomline technologies, kcf technologies, kcf"
+		/>
+
+		<link rel="apple-touch-icon" href="https://mattglei.ch/apple-touch-icon.png" sizes="180x180" />
+		<link rel="icon" type="image/png" sizes="192x192" href="https://mattglei.ch/android-chrome-192x192.png" />
+		<link rel="icon" type="image/png" sizes="512x512" href="https://mattglei.ch/android-chrome-512x512.png" />
+		<link rel="icon" href="https://mattglei.ch/favicon-32x32.png" sizes="32x32" />
+		<link rel="icon" href="https://mattglei.ch/favicon-16x16.png" sizes="16x16" />
+		<link rel="mask-icon" href="https://mattglei.ch/safari-pinned-tab.svg" color="#292B2D" />
+		<link rel="icon" href="https://mattglei.ch/favicon.ico" />
+
+		<meta property="og:title" content="terminal" />
+		<meta property="og:description" content="ssh terminal.mattglei.ch" />
+		<meta property="og:url" content="https://terminal.mattglei.ch/" />
+		<meta property="og:site_name" content="terminal.mattglei.ch" />
+		<meta property="og:locale" content="en-US" />
+		<meta property="og:image" content="https://mattglei.ch/opengraph.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:type" content="website" />
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:creator" content="@matt_gleich" />
+		<meta property="twitter:title" content="terminal" />
+		<meta property="twitter:description" content="ssh terminal.mattglei.ch" />
+		<meta property="twitter:image" content="https://mattglei.ch/opengraph.png" />
+		<meta property="twitter:image:width" content="1200" />
+		<meta property="twitter:image:height" content="630" />
+
+		<link
+			rel="preload"
+			href="/fonts/ibm_plex_mono/normal.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link rel="stylesheet" href="https://ui.mattglei.ch/styles.css" />
+		<style>
+			@font-face {
+				font-family: 'IBM Plex Mono';
+				src: url('/fonts/ibm_plex_mono/normal.woff2');
+				font-weight: 400;
+				font-display: swap;
+			}
+
+			main {
+				min-height: 100vh;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-direction: column;
+				gap: 10px;
+			}
+
+			.command-container {
+				display: flex;
+			}
+
+			.command {
+				color: var(--green-foreground);
+				background-color: var(--green-background);
+				padding: 10px 15px;
+				border-radius: var(--border-radius) 0 0 var(--border-radius);
+				font-family: 'IBM Plex Mono';
+				border: 1px solid var(--green-border);
+			}
+
+			.clipboard {
+				display: flex;
+				align-items: center;
+				padding: 0 12px;
+				background-color: var(--background);
+				border: 1px solid var(--border);
+				border-left: 0;
+				border-radius: 0 var(--border-radius) var(--border-radius) 0;
+				cursor: pointer;
+			}
+
+			.clipboard-icon,
+			.check-icon {
+				height: 19px;
+				width: auto;
+			}
+
+			.check-icon {
+				display: none;
+				color: var(--green-foreground);
+			}
+
+			.copied .clipboard {
+				cursor: default;
+			}
+
+			.copied .clipboard-icon {
+				display: none;
+			}
+
+			.copied .check-icon {
+				display: inline;
+			}
+
+			.instruction {
+				color: grey;
+				font-family: 'IBM Plex Mono';
+				font-size: 14px;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<div class="command-container">
+				<div class="command">ssh terminal.mattglei.ch</div>
+				<div
+					class="clipboard"
+					role="button"
+					tabindex="0"
+					aria-label="Copy SSH command to clipboard"
+					title="Copy SSH command to clipboard"
+				>
+					<svg
+						class="clipboard-icon"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+						<rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+					</svg>
+					<svg
+						class="check-icon"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<polyline points="20 6 9 17 4 12"></polyline>
+					</svg>
+				</div>
+			</div>
+			<p class="instruction">Run in your system's terminal emulator</p>
+		</main>
+
+		<script>
+			const main = document.querySelector('main');
+			const command = document.querySelector('.command');
+			const clipboard = document.querySelector('.clipboard');
+			const instruction = document.querySelector('.instruction');
+			const defaultInstruction = instruction.textContent;
+
+			function setCopied(copied) {
+				main.classList.toggle('copied', copied);
+				instruction.textContent = copied ? 'Command copied to clipboard' : defaultInstruction;
+			}
+
+			async function copyCommand() {
+				await navigator.clipboard.writeText(command.textContent);
+				setCopied(true);
+				setTimeout(() => setCopied(false), 2_000);
+			}
+
+			clipboard.addEventListener('click', copyCommand);
+			clipboard.addEventListener('keypress', (event) => {
+				if (event.key === 'Enter' || event.key === ' ') copyCommand();
+			});
+		</script>
+	</body>
+</html>

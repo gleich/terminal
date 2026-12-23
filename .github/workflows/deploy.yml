@@ -10,13 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10.11.0
-      - working-directory: ./website
-        run: |
-          pnpm install
-          pnpm run build
       - uses: docker/login-action@v3
         with:
           registry: docker.mattglei.ch

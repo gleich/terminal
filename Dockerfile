@@ -13,6 +13,6 @@ WORKDIR /
 RUN apk update && apk add --no-cache ca-certificates=20261020-r0 tzdata=2026b-r0
 
 COPY --from=build /bin/terminal /bin/terminal
-COPY --from=build /src/website/build ./website/build
+COPY --from=build /src/website ./website
 
 CMD ["/bin/terminal"]
